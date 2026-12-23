@@ -1,0 +1,19 @@
+name: verify-cf-email-api
+on: workflow_dispatch
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: health and code
+        env:
+          TOKEN: ${{ secrets.CF_EMAIL_AUTH_TOKEN }}
+        run: |
+          echo HEALTH:
+          curl -s -H "Authorization: Bearer $TOKEN" https://cf-email-api.luwuer5.workers.dev/
+          echo
+          echo CODE:
+          curl -s -H "Authorization: Bearer $TOKEN" "https://cf-email-api.luwuer5.workers.dev/test/code"
+          echo
+          echo NOAUTH:
+          curl -s https://cf-email-api.luwuer5.workers.dev/test/code
+          echo
