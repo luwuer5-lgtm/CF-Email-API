@@ -10,16 +10,13 @@ enabled = true
 DEFAULT_TTL = "600"
 DEFAULT_TTL_UNIT = "seconds"
 ENABLE_AI = "true"
-REQUIRE_AUTH = "false"
+REQUIRE_AUTH = "true"
 FILTER_MODE = "none"
 FILTER_LIST = ""
-# AUTH_TOKEN is a secret, not a var: run "npx wrangler secret put AUTH_TOKEN"
-# when REQUIRE_AUTH is "true" (a same-named [vars] entry would replace the
-# secret on deploy)
 
 [[kv_namespaces]]
 binding = "EMAIL_KV"
-id = "055e6d68a3eb4841a282ff679b63026f"
+id = "224be019cee14feb8b09d08aa1d071ab"
 
 [ai]
 binding = "AI"
